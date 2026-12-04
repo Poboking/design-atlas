@@ -1,0 +1,65 @@
+/* ============================================================================
+   base.css — 全站唯一的底层重置 + 画廊自身的 token 层
+   ----------------------------------------------------------------------------
+   照 kojo-editor 的 token 纪律：最外层只在这里定义 `:root`；四个 demo 各自把
+   自己的 token 收进 `.xxx-root` 作用域里（见各 demo 的 css 顶部），互不污染。
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #f2efe9;
+  color: #1b1a18;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgb(27 26 24 / 0.14);
+}
+
+:root {
+  /* 画廊层（与 demo 无关）：纸感底色 / 墨色三档 / 一条发丝线 */
+  --g-bg: #f2efe9;
+  --g-bg-soft: #eae5dc;
+  --g-ink: #1b1a18;
+  --g-ink-2: #57534b;
+  --g-ink-3: #8b857a;
+  --g-line: rgb(27 26 24 / 0.1);
+  --g-card: #faf8f4;
+  --g-serif: 'Inter', 'Songti SC', serif;
+}
