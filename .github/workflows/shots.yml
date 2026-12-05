@@ -27,7 +27,7 @@ jobs:
         continue-on-error: true
         run: |
           set +e
-          npx vite preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          npx vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/preview.log 2>&1 &
           ready=0
           for i in $(seq 1 40); do
             if curl -sf -o /dev/null http://127.0.0.1:4173/; then ready=1; break; fi
@@ -37,8 +37,6 @@ jobs:
             echo "ready=$ready"
             echo "--- preview.log ---"
             cat /tmp/preview.log
-            echo "--- browsers ---"
-            ls "$HOME/.cache/ms-playwright" 2>/dev/null
             echo "--- shoot ---"
             node scripts/shoot.mjs
             echo "shoot exit=$?"
