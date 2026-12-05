@@ -24,36 +24,22 @@ jobs:
       - run: npm run build
 
       - name: shoot
-        continue-on-error: true
         run: |
-          set +e
           npx vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/preview.log 2>&1 &
-          ready=0
           for i in $(seq 1 40); do
-            if curl -sf -o /dev/null http://127.0.0.1:4173/; then ready=1; break; fi
+            if curl -sf -o /dev/null http://127.0.0.1:4173/; then break; fi
             sleep 1
           done
-          {
-            echo "ready=$ready"
-            echo "--- preview.log ---"
-            cat /tmp/preview.log
-            echo "--- shoot ---"
-            node scripts/shoot.mjs
-            echo "shoot exit=$?"
-          } > /tmp/ci.log 2>&1
-          tail -60 /tmp/ci.log
+          node scripts/shoot.mjs
 
       - name: commit
-        if: always()
         run: |
-          mkdir -p docs/shots
-          cp /tmp/ci.log docs/ci.log 2>/dev/null || echo "no log captured" > docs/ci.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f docs/shots docs/ci.log
+          git add -f docs/shots
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "ci: shots [skip ci]"
+            git commit -m "docs: refresh screenshots [skip ci]"
             git push
           fi
