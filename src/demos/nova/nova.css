@@ -305,9 +305,9 @@
   left: -2px;
   right: -2px;
   bottom: -1px;
-  height: 2.5px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--nv-indigo), var(--nv-violet));
+  height: 2px;
+  border-radius: 2px;
+  background: var(--nv-ink);
 }
 
 .nova-tabs-spacer {

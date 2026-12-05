@@ -5,11 +5,12 @@ import {
   Bell,
   Box,
   ChevronDown,
-  Clock3,
+  CircleDot,
+  History,
   Folder,
   Globe2,
   House,
-  Library,
+  LibraryBig,
   PanelLeft,
   Plus,
   Search,
@@ -31,18 +32,18 @@ type NavRow = {
 
 const PROJECTS: NavRow[] = [
   { icon: <Workflow size={17} strokeWidth={1.7} />, label: 'Dashboard', count: 0 },
-  { icon: <Library size={17} strokeWidth={1.7} />, label: 'Library' },
+  { icon: <LibraryBig size={17} strokeWidth={1.7} />, label: 'Library' },
   { icon: <Share2 size={17} strokeWidth={1.7} />, label: 'Shared Projects' },
 ]
 
 const STATUS: NavRow[] = [
-  { icon: <Asterisk size={17} strokeWidth={1.7} />, label: 'New', count: 3 },
+  { icon: <CircleDot size={17} strokeWidth={1.7} />, label: 'New', count: 3 },
   { icon: <Bell size={17} strokeWidth={1.7} />, label: 'Updates', count: 2 },
   { icon: <Users size={17} strokeWidth={1.7} />, label: 'Team Review' },
 ]
 
 const HISTORY: NavRow[] = [
-  { icon: <Clock3 size={17} strokeWidth={1.7} />, label: 'Recently Edited' },
+  { icon: <History size={17} strokeWidth={1.7} />, label: 'Recently Edited' },
   { icon: <Archive size={17} strokeWidth={1.7} />, label: 'Archive' },
 ]
 
@@ -95,8 +96,11 @@ export function ReagleDemo() {
 
           <div className="rgl-rail-word">REAGLE 2025 NAV</div>
 
-          <div className="rgl-rail-bottom">
+          <div className="rgl-rail-settings">
             <span className="rgl-rail-word light">REAGLE SETTINGS</span>
+          </div>
+
+          <div className="rgl-rail-foot">
             <RailIcon label="Settings" square>
               <Settings size={18} strokeWidth={1.6} />
             </RailIcon>
@@ -229,6 +233,10 @@ export function ReagleDemo() {
 
           <div className="rgl-canvas">
             <div className="rgl-canvas-glow" />
+            <i className="rgl-corner tl" />
+            <i className="rgl-corner tr" />
+            <i className="rgl-corner bl" />
+            <i className="rgl-corner br" />
             <p>
               When your first workflow lands,
               <br />

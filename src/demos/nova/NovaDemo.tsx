@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import {
-  BarChart3,
   Bug,
   CalendarDays,
   ChevronDown,
   CircleHelp,
   FileText,
   Grid2x2,
+  History,
   Image as ImageIcon,
   Search,
   Sparkles,
@@ -113,7 +113,7 @@ export function NovaDemo() {
                 Overview
               </button>
               <button className={`nova-tab${tab === 'Cost' ? ' is-active' : ''}`} onClick={() => setTab('Cost')}>
-                <BarChart3 size={16} strokeWidth={1.9} />
+                <History size={15} strokeWidth={1.9} />
                 Cost
               </button>
               <span className="nova-tabs-spacer" />
@@ -137,10 +137,6 @@ export function NovaDemo() {
                 <h2>Session End States</h2>
                 <div className="nova-donut-wrap">
                   <Donut />
-                  <div className="nova-donut-center">
-                    <span className="nova-donut-num">37.2k</span>
-                    <span className="nova-donut-sub">sessions</span>
-                  </div>
                 </div>
                 <div className="nova-legend">
                   {LEGEND.map((d) => (

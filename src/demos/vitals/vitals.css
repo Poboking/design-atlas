@@ -136,6 +136,13 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  padding: 12px 22px 12px 14px;
+  border-radius: 20px;
+  background: rgb(253 251 245 / 0.66);
+  border: 1px solid rgb(255 255 255 / 0.62);
+  box-shadow:
+    0 20px 34px -32px rgb(47 45 39 / 0.6),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 .vit-portrait {
@@ -178,7 +185,7 @@
   align-items: center;
   gap: 10px;
   padding: 9px 10px 9px 14px;
-  border-radius: 999px;
+  border-radius: 26px;
   background: linear-gradient(180deg, rgb(95 91 74 / 0.95), rgb(79 75 61 / 0.95));
   box-shadow:
     0 22px 34px -28px rgb(47 45 39 / 0.9),
@@ -192,7 +199,7 @@
   gap: 8px;
   height: 34px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   background: rgb(255 255 255 / 0.1);
   color: rgb(255 255 255 / 0.6);
   min-width: 150px;
@@ -215,7 +222,10 @@
 .vit-chip {
   height: 34px;
   padding: 0 15px;
-  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 15px;
   font-size: 12.5px;
   color: rgb(255 255 255 / 0.82);
   border: 1px solid rgb(255 255 255 / 0.16);
@@ -289,7 +299,7 @@
 .vit-tag {
   height: 32px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 14px;
   font-size: 12px;
   color: var(--vt-ink-2);
   border: 1px solid rgb(47 45 39 / 0.14);
@@ -538,7 +548,7 @@
   color: #8a6b2f;
   background: rgb(232 227 74 / 0.25);
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 10px;
   white-space: nowrap;
 }
 
@@ -581,7 +591,7 @@
   align-items: baseline;
   gap: 6px;
   padding: 6px 11px;
-  border-radius: 999px;
+  border-radius: 10px;
   background: #f4f1e6;
   border: 1px solid rgb(47 45 39 / 0.07);
   font-size: 12.5px;
@@ -609,7 +619,7 @@
   gap: 8px;
   height: 36px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   background: #f2eee2;
   border: 1px solid rgb(47 45 39 / 0.08);
   font-size: 13px;
@@ -633,7 +643,7 @@
   color: #4f6b3a;
   background: rgb(186 206 138 / 0.35);
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .vit-note {
@@ -771,7 +781,7 @@
   font-size: 11px;
   color: var(--vt-ink-2);
   background: #fbf9f1;
-  border-radius: 999px;
+  border-radius: 8px;
   padding: 3px 8px;
   border: 1px solid rgb(47 45 39 / 0.08);
 }

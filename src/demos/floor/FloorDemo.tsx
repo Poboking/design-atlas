@@ -168,21 +168,19 @@ export function FloorDemo() {
                     {d}
                   </span>
                 ))}
-                {week.map((cell, i) =>
-                  cell === null ? (
-                    <span key={`e${i}`} />
-                  ) : (
-                    <button
-                      key={cell}
-                      className={`flr-cal-day${cell === selectedDay ? ' is-selected' : ''}${
-                        cell === 19 ? ' is-soft' : ''
-                      }${cell === 26 || cell === 27 ? ' is-faded' : ''}`}
-                      onClick={() => setSelectedDay(cell)}
-                    >
-                      {cell}
-                    </button>
-                  ),
-                )}
+                {week.map((cell, i) => (
+                  <button
+                    key={i}
+                    className={`flr-cal-day${
+                      !cell.out && cell.day === selectedDay ? ' is-selected' : ''
+                    }${!cell.out && cell.day === 19 ? ' is-soft' : ''}${cell.out ? ' is-faded' : ''}`}
+                    onClick={() => {
+                      if (!cell.out) setSelectedDay(cell.day)
+                    }}
+                  >
+                    {cell.day}
+                  </button>
+                ))}
               </div>
             </section>
 
@@ -317,6 +315,7 @@ function AnalogClock() {
         )
       })}
       {/* 4:00 —— 时针指 4、分针指 12 */}
+      <line x1="50" y1="50" x2="67" y2="33" stroke="#a4c2dc" strokeWidth="1.1" strokeLinecap="round" />
       <line x1="50" y1="50" x2="50" y2="21" stroke="#1d2436" strokeWidth="2" strokeLinecap="round" />
       <line x1="50" y1="50" x2="61" y2="61" stroke="#1d2436" strokeWidth="2.8" strokeLinecap="round" />
       <circle cx="50" cy="50" r="3" fill="#1d2436" />
@@ -325,12 +324,18 @@ function AnalogClock() {
   )
 }
 
-function buildMonth(year: number, month: number): (number | null)[] {
+type Cell = { day: number; out: boolean }
+
+/** 参考图的月历把上下月的日子也画出来，只是淡一档 */
+function buildMonth(year: number, month: number): Cell[] {
   const first = new Date(year, month, 1)
   const startDow = (first.getDay() + 6) % 7 // 周一开头
   const days = new Date(year, month + 1, 0).getDate()
-  const cells: (number | null)[] = Array.from({ length: startDow }, () => null)
-  for (let d = 1; d <= days; d++) cells.push(d)
-  while (cells.length % 7 !== 0) cells.push(null)
+  const prevDays = new Date(year, month, 0).getDate()
+  const cells: Cell[] = []
+  for (let i = startDow; i > 0; i--) cells.push({ day: prevDays - i + 1, out: true })
+  for (let d = 1; d <= days; d++) cells.push({ day: d, out: false })
+  let next = 1
+  while (cells.length % 7 !== 0) cells.push({ day: next++, out: true })
   return cells
 }
