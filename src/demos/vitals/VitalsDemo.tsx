@@ -1,17 +1,18 @@
 import { useState } from 'react'
 import {
   Activity,
-  Atom,
   ArrowUpRight,
   CalendarClock,
   ChevronRight,
   Clock,
   Droplets,
-  FileText,
   FlaskConical,
   HeartPulse,
+  Atom,
+  FileText,
   MoreHorizontal,
   Pill,
+  Plus,
   Search,
   Share2,
   Stethoscope,
@@ -22,7 +23,7 @@ import { navigate } from '../../App'
 import './vitals.css'
 
 const FILTERS = [
-  { label: 'Treatment Dynamics', icon: <Search size={14} strokeWidth={1.9} /> },
+  { label: 'Treatment Dynamics', icon: <Search size={14} strokeWidth={2} /> },
   { label: 'Visits', icon: <FileText size={14} strokeWidth={1.8} /> },
   { label: 'Medications', icon: <Pill size={14} strokeWidth={1.8} /> },
   { label: 'Labs', icon: <FlaskConical size={14} strokeWidth={1.8} /> },
@@ -126,7 +127,7 @@ export function VitalsDemo() {
       </header>
 
       <main className="vit-page">
-        {/* 顶部：患者卡 + 橄榄色筛选条 */}
+        {/* 顶部：患者 + 橄榄色筛选条 */}
         <section className="vit-hero">
           <div className="vit-patient">
             <div className="vit-portrait" aria-hidden>
@@ -144,27 +145,16 @@ export function VitalsDemo() {
           </div>
 
           <div className="vit-filters">
-            <div className="vit-chips">
-              {FILTERS.map((f) => (
-                <button
-                  key={f.label}
-                  className={`vit-chip${filter === f.label ? ' is-active' : ''}`}
-                  onClick={() => setFilter(f.label)}
-                >
-                  {f.icon}
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 主诉 + 体征 */}
-        <section className="vit-diagnosis">
-          <div className="vit-diag-main">
-            <span className="vit-eyebrow">Diagnosis</span>
-            <h1>Hypertension</h1>
-            <p>Stage 2 · Essential · Confirmed by 3 office readings and 7-day home log.</p>
+            {FILTERS.map((f) => (
+              <button
+                key={f.label}
+                className={`vit-chip${filter === f.label ? ' is-active' : ''}`}
+                onClick={() => setFilter(f.label)}
+              >
+                {f.icon}
+                {f.label}
+              </button>
+            ))}
           </div>
 
           <div className="vit-vitals">
@@ -181,6 +171,16 @@ export function VitalsDemo() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 主诉 */}
+        <section className="vit-diagnosis">
+          <div className="vit-diag-main">
+            <span className="vit-eyebrow">Diagnosis</span>
+            <h1>Hypertension</h1>
+            <p>Stage 2 · Essential · Confirmed by 3 office readings and 7-day home log.</p>
+          </div>
+
         </section>
 
         <div className="vit-tags">
@@ -217,7 +217,7 @@ export function VitalsDemo() {
                         onClick={() => setOpen(isOpen ? '' : e.id)}
                         aria-label={`展开 ${e.title}`}
                       >
-                        {e.kind === 'med' ? <Pill size={13} strokeWidth={2} /> : <FileText size={13} strokeWidth={2} />}
+                        {e.kind === 'med' ? <Pill size={13} strokeWidth={2} /> : <Plus size={13} strokeWidth={2.2} />}
                       </button>
                       <button className="vit-date" onClick={() => setOpen(isOpen ? '' : e.id)}>
                         {e.date}
@@ -326,7 +326,7 @@ function BpCard({ e }: { e: Event }) {
           <span>{e.meta}</span>
         </div>
         <button className="vit-card-more">
-          <FileText size={14} strokeWidth={1.7} />
+          <MoreHorizontal size={15} strokeWidth={1.8} />
         </button>
       </div>
 

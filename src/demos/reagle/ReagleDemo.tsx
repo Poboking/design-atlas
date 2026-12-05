@@ -4,11 +4,11 @@ import {
   Asterisk,
   Bell,
   Box,
-  ChevronDown,
   CircleDot,
-  History,
+  ChevronDown,
   Folder,
   Globe2,
+  History,
   House,
   LibraryBig,
   PanelLeft,
@@ -96,11 +96,8 @@ export function ReagleDemo() {
 
           <div className="rgl-rail-word">REAGLE 2025 NAV</div>
 
-          <div className="rgl-rail-settings">
+          <div className="rgl-rail-bottom">
             <span className="rgl-rail-word light">REAGLE SETTINGS</span>
-          </div>
-
-          <div className="rgl-rail-foot">
             <RailIcon label="Settings" square>
               <Settings size={18} strokeWidth={1.6} />
             </RailIcon>
@@ -233,10 +230,6 @@ export function ReagleDemo() {
 
           <div className="rgl-canvas">
             <div className="rgl-canvas-glow" />
-            <i className="rgl-corner tl" />
-            <i className="rgl-corner tr" />
-            <i className="rgl-corner bl" />
-            <i className="rgl-corner br" />
             <p>
               When your first workflow lands,
               <br />

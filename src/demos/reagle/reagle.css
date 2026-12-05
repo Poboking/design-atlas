@@ -71,42 +71,48 @@
 
 /* ------------------------------- 导航轨 ------------------------------- */
 
-/* 参考图里这条不是一根通长的胶囊，而是四块彼此断开的玻璃体：
-   暗色图标块 / 两块竖排字标 / 底部单独的齿轮方块。 */
 .rgl-rail {
   flex: none;
-  width: 104px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-  height: 100%;
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-
-.rgl-rail-top {
+  width: 92px;
+  border-radius: 40px;
+  background: linear-gradient(180deg, rgb(237 236 232 / 0.94), rgb(225 223 218 / 0.9));
+  border: 1px solid rgb(255 255 255 / 0.62);
+  box-shadow:
+    0 30px 62px -36px rgb(20 18 16 / 0.42),
+    inset 0 1px 0 rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 22px 0 24px;
-  border-radius: 40px;
+  padding: 12px 0 14px;
+  position: sticky;
+  top: 46px;
+  height: calc(100vh - 68px);
+}
+
+/* 暗色图标胶囊：嵌在浅玻璃轨顶端，四周各留 12px 玻璃边 */
+.rgl-rail-top {
+  width: 66px;
+  padding: 13px 0;
+  border-radius: 29px;
   background: var(--rgl-rail);
-  border: 1px solid rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.07);
   box-shadow:
-    0 36px 70px -34px rgb(0 0 0 / 0.78),
+    0 20px 34px -24px rgb(0 0 0 / 0.75),
     inset 0 1px 0 rgb(255 255 255 / 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
 }
 
 .rgl-rail-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 15px;
-  color: rgb(255 255 255 / 0.78);
+  border-radius: 13px;
+  color: rgb(255 255 255 / 0.72);
   transition:
     background 0.26s var(--rgl-ease),
     color 0.26s var(--rgl-ease),
@@ -114,75 +120,50 @@
 }
 
 .rgl-rail-btn:hover {
-  background: rgb(255 255 255 / 0.07);
+  background: rgb(255 255 255 / 0.08);
   color: #fff;
 }
 
 .rgl-rail-btn.is-active {
-  background: rgb(255 255 255 / 0.16);
-  color: #fff;
+  background: #f2f0ea;
+  color: #1b1a18;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 12px 22px -16px rgb(0 0 0 / 0.9);
+    0 8px 16px -10px rgb(0 0 0 / 0.85),
+    inset 0 1px 0 #fff;
 }
 
 .rgl-rail-btn.is-square {
-  width: 66px;
-  height: 66px;
-  border-radius: 24px;
-  background: #383431;
-  color: rgb(255 255 255 / 0.9);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 10px 20px -14px #000;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #3a3631, #24221f);
+  color: rgb(255 255 255 / 0.92);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 12px 22px -14px #000;
 }
 
 .rgl-rail-word {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  display: grid;
-  place-items: center;
-  flex: 1 1 auto;
-  min-height: 110px;
-  font-size: 9.5px;
-  letter-spacing: 0.26em;
+  margin: auto 0;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgb(27 26 24 / 0.4);
+  color: rgb(27 26 24 / 0.34);
   white-space: nowrap;
-  border-radius: 40px;
-  background: rgb(238 237 234 / 0.5);
-  border: 1px solid rgb(255 255 255 / 0.55);
-  box-shadow:
-    0 24px 44px -34px rgb(20 18 16 / 0.6),
-    inset 0 1px 0 rgb(255 255 255 / 0.6);
-  backdrop-filter: blur(18px);
-}
-
-.rgl-rail-settings {
-  display: grid;
-  place-items: center;
-  flex: 1.4 1 auto;
-  min-height: 150px;
-  border-radius: 40px;
-  background: rgb(238 237 234 / 0.44);
-  border: 1px solid rgb(255 255 255 / 0.5);
-  box-shadow:
-    0 24px 44px -34px rgb(20 18 16 / 0.5),
-    inset 0 1px 0 rgb(255 255 255 / 0.55);
-  backdrop-filter: blur(18px);
 }
 
 .rgl-rail-word.light {
-  color: rgb(27 26 24 / 0.34);
-  background: none;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  flex: none;
+  margin: 0;
+  color: rgb(27 26 24 / 0.3);
 }
 
-.rgl-rail-foot {
-  margin-top: 0;
+.rgl-rail-bottom {
+  margin-top: auto;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
 /* -------------------------------- 侧栏 -------------------------------- */
@@ -370,7 +351,7 @@
   padding: 0 7px;
   display: inline-grid;
   place-items: center;
-  border-radius: 9px;
+  border-radius: 999px;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--rgl-ink-2);
@@ -561,8 +542,8 @@
 }
 
 .rgl-delta {
-  padding: 6px 12px;
-  border-radius: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -581,7 +562,7 @@
   align-items: center;
   justify-content: space-between;
   border-radius: 14px;
-  border: 1px dashed rgb(27 26 24 / 0.26);
+  border: 1px solid rgb(27 26 24 / 0.16);
   font-size: 14.5px;
   color: var(--rgl-ink);
   background: rgb(255 255 255 / 0.18);
@@ -682,40 +663,4 @@
   .rgl-stat-value > span:first-child {
     font-size: 76px;
   }
-}
-
-
-/* 空面板四角的裁切标记：参考图里是一组 1px 直角 */
-.rgl-corner {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-color: rgb(27 26 24 / 0.28);
-  border-style: solid;
-  border-width: 0;
-  border-radius: 2px;
-}
-.rgl-corner.tl {
-  top: 12px;
-  left: 12px;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-.rgl-corner.tr {
-  top: 12px;
-  right: 12px;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-.rgl-corner.bl {
-  bottom: 12px;
-  left: 12px;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-.rgl-corner.br {
-  bottom: 12px;
-  right: 12px;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
 }
