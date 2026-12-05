@@ -4,19 +4,19 @@ Four interface languages, rebuilt by hand in React 19 + pure CSS. No UI kit, no 
 
 ## 01 · Reagle
 
-Dark glass workspace. Rail split into four blocks, frosted sidebar, one number at 88 px.
+Glass rail with an inset dark icon capsule, frosted sidebar, one number at 88 px.
 
 ![Reagle](docs/shots/01-reagle.png)
 
 ## 02 · Nova
 
-Light neumorphic dashboard. Ghost-white shell, open donut, pastel gradient bars.
+Light neumorphic dashboard. Ghost-white shell, hairline rings, pastel gradient bars.
 
 ![Nova](docs/shots/02-nova.png)
 
 ## 03 · Vitals
 
-Warm sand clinical record. Olive filter bar, squircle chips, dot-led timeline.
+Warm sand clinical record. Olive filter bar over the vitals strip, 56 px diagnosis, dot-led timeline.
 
 ![Vitals](docs/shots/03-vitals.png)
 
@@ -40,7 +40,7 @@ npm run dev
 ```bash
 npm i -D playwright && npx playwright install chromium
 npm run build && npx vite preview --port 4173 &
-npm run shots
+node scripts/shoot.mjs
 ```
 
 Regenerated in CI on every push.
