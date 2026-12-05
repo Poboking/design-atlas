@@ -1,0 +1,45 @@
+name: shots
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install --no-audit --no-fund
+      - run: npm install playwright@1.49.1 --no-save --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+
+      - name: shoot
+        run: |
+          npx vite preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf -o /dev/null http://127.0.0.1:4173/ && break
+            sleep 1
+          done
+          node scripts/shoot.mjs
+
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/shots
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "docs: refresh screenshots [skip ci]"
+            git push
+          fi
