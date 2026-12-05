@@ -1,23 +1,9 @@
-ready=0
+ready=1
 --- preview.log ---
-  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4173[22m/[39m
-[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
---- browsers ---
-chromium-1148
-chromium_headless_shell-1148
-ffmpeg-1010
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4173[22m/[39m
 --- shoot ---
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4173/#/reagle
-Call log:
-  - navigating to "http://127.0.0.1:4173/#/reagle", waiting until "networkidle"
-
-    at /home/runner/work/design-atlas/design-atlas/scripts/shoot.mjs:19:14 {
-  name: 'Error'
-}
-
-Node.js v20.20.2
-shoot exit=1
+shot 01-reagle
+shot 02-nova
+shot 03-vitals
+shot 04-floor
+shoot exit=0
