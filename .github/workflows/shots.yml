@@ -26,10 +26,16 @@ jobs:
       - name: shoot
         run: |
           npx vite preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          ready=0
           for i in $(seq 1 40); do
-            curl -sf -o /dev/null http://127.0.0.1:4173/ && break
+            if curl -sf -o /dev/null http://127.0.0.1:4173/; then ready=1; break; fi
             sleep 1
           done
+          if [ "$ready" != "1" ]; then
+            echo "preview never came up"
+            cat /tmp/preview.log
+            exit 1
+          fi
           node scripts/shoot.mjs
 
       - name: commit
