@@ -1,9 +1,0 @@
-ready=1
---- preview.log ---
-  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4173[22m/[39m
---- shoot ---
-shot 01-reagle
-shot 02-nova
-shot 03-vitals
-shot 04-floor
-shoot exit=0
