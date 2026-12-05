@@ -96,6 +96,8 @@ export function ReagleDemo() {
 
           <div className="rgl-rail-word">REAGLE 2025 NAV</div>
 
+          <span className="rgl-rail-divider" />
+
           <div className="rgl-rail-bottom">
             <span className="rgl-rail-word light">REAGLE SETTINGS</span>
             <RailIcon label="Settings" square>
@@ -177,6 +179,7 @@ export function ReagleDemo() {
                 <button
                   key={n.label}
                   className={`rgl-tree-row${treeActive === n.label ? ' is-active' : ''}`}
+                  data-depth={n.depth}
                   style={{ paddingLeft: 10 + n.depth * 22 }}
                   onClick={() => setTreeActive(n.label)}
                 >

@@ -4,8 +4,8 @@
    ========================================================================== */
 
 .rgl-root {
-  --rgl-stage-a: #d2d0cc;
-  --rgl-stage-b: #b6b3ae;
+  --rgl-stage-a: #d7d3cc;
+  --rgl-stage-b: #bbb6ad;
   --rgl-panel: rgb(233 232 229 / 0.72);
   --rgl-panel-strong: rgb(240 239 236 / 0.62);
   --rgl-ink: #1b1a18;
@@ -23,7 +23,7 @@
   height: 100vh;
   overflow: auto;
   background:
-    radial-gradient(1200px 700px at 18% -10%, #e7e5e1 0%, transparent 58%),
+    radial-gradient(1200px 760px at 16% -12%, #f0ece4 0%, transparent 58%),
     radial-gradient(900px 620px at 96% 108%, #a9a6a1 0%, transparent 60%),
     linear-gradient(140deg, var(--rgl-stage-a), var(--rgl-stage-b));
 }
@@ -75,11 +75,18 @@
   flex: none;
   width: 92px;
   border-radius: 40px;
-  background: linear-gradient(180deg, rgb(237 236 232 / 0.94), rgb(225 223 218 / 0.9));
-  border: 1px solid rgb(255 255 255 / 0.62);
+  background:
+    radial-gradient(120% 60% at 30% -8%, rgb(255 255 255 / 0.7), transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 26%, rgb(198 193 184 / 0.26) 100%),
+    rgb(231 230 226 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-bottom-color: rgb(255 255 255 / 0.3);
   box-shadow:
-    0 30px 62px -36px rgb(20 18 16 / 0.42),
-    inset 0 1px 0 rgb(255 255 255 / 0.72);
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 1px 0 0 rgb(255 255 255 / 0.55),
+    inset -1px 0 0 rgb(255 255 255 / 0.2),
+    0 34px 66px -40px rgb(20 18 16 / 0.5),
+    0 10px 20px -18px rgb(20 18 16 / 0.35);
   backdrop-filter: blur(18px);
   display: flex;
   flex-direction: column;
@@ -95,11 +102,16 @@
   width: 66px;
   padding: 13px 0;
   border-radius: 29px;
-  background: var(--rgl-rail);
-  border: 1px solid rgb(255 255 255 / 0.07);
+  background:
+    linear-gradient(168deg, #474139 0%, #2d2925 30%, #1c1a18 66%, #2a2623 100%);
+  border: 1px solid rgb(255 255 255 / 0.08);
   box-shadow:
-    0 20px 34px -24px rgb(0 0 0 / 0.75),
-    inset 0 1px 0 rgb(255 255 255 / 0.1);
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 1px 0 0 rgb(255 255 255 / 0.12),
+    inset -1px 0 0 rgb(0 0 0 / 0.35),
+    inset 0 -30px 40px -34px rgb(0 0 0 / 0.8),
+    0 26px 44px -26px rgb(0 0 0 / 0.6),
+    0 6px 12px -8px rgb(0 0 0 / 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -125,11 +137,12 @@
 }
 
 .rgl-rail-btn.is-active {
-  background: #f2f0ea;
-  color: #1b1a18;
+  background: linear-gradient(180deg, #cfccc6 0%, #b9b6b0 100%);
+  color: #201e1b;
   box-shadow:
-    0 8px 16px -10px rgb(0 0 0 / 0.85),
-    inset 0 1px 0 #fff;
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    inset 0 -2px 4px -2px rgb(0 0 0 / 0.35),
+    0 10px 18px -12px rgb(0 0 0 / 0.9);
 }
 
 .rgl-rail-btn.is-square {
@@ -158,6 +171,13 @@
   color: rgb(27 26 24 / 0.3);
 }
 
+.rgl-rail-divider {
+  width: 34px;
+  height: 1px;
+  margin: 18px 0;
+  background: linear-gradient(90deg, transparent, rgb(27 26 24 / 0.12) 30%, rgb(27 26 24 / 0.12) 70%, transparent);
+}
+
 .rgl-rail-bottom {
   margin-top: auto;
   display: flex;
@@ -172,10 +192,20 @@
   flex: none;
   width: 462px;
   border-radius: var(--rgl-radius-panel);
-  background: var(--rgl-panel);
-  backdrop-filter: blur(30px) saturate(1.08);
-  border: 1px solid rgb(255 255 255 / 0.5);
-  box-shadow: var(--rgl-shadow-panel);
+  background:
+    radial-gradient(130% 90% at 16% -14%, rgb(255 255 255 / 0.62), transparent 62%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.46) 0%, rgb(255 255 255 / 0.14) 22%, rgb(255 255 255 / 0.04) 58%, rgb(196 191 182 / 0.3) 100%),
+    rgb(237 235 230 / 0.64);
+  backdrop-filter: blur(30px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  border-bottom-color: rgb(255 255 255 / 0.26);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 1px 0 0 rgb(255 255 255 / 0.5),
+    inset -1px 0 0 rgb(255 255 255 / 0.16),
+    inset 0 -60px 70px -70px rgb(96 88 74 / 0.5),
+    0 44px 84px -50px rgb(38 32 25 / 0.6),
+    0 14px 26px -22px rgb(38 32 25 / 0.4);
   display: flex;
   flex-direction: column;
   padding: 20px 20px 0;
@@ -198,7 +228,11 @@
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.1),
+    inset 0 -2px 3px -1px rgb(0 0 0 / 0.16),
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 1px 1px rgb(255 255 255 / 0.35);
 }
 .rgl-lights i:nth-child(1) {
   background: #d67a72;
@@ -235,8 +269,10 @@
   overflow: hidden;
   flex: none;
   box-shadow:
-    0 0 0 2px rgb(255 255 255 / 0.75),
-    0 10px 20px -14px rgb(0 0 0 / 0.65);
+    0 0 0 2px rgb(255 255 255 / 0.9),
+    0 0 0 3px rgb(120 112 98 / 0.08),
+    inset 0 1px 2px rgb(255 255 255 / 0.3),
+    0 14px 24px -16px rgb(24 20 16 / 0.7);
 }
 
 .rgl-avatar svg {
@@ -321,11 +357,13 @@
 }
 
 .rgl-row.is-active {
-  background: var(--rgl-white);
+  background: linear-gradient(180deg, #fffefb 0%, #f7f5f0 100%);
   color: var(--rgl-ink);
   box-shadow:
-    0 10px 22px -18px rgb(0 0 0 / 0.55),
-    inset 0 0 0 1px rgb(255 255 255 / 0.9);
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    0 18px 30px -26px rgb(52 44 32 / 0.6),
+    0 0 26px -4px rgb(255 255 255 / 0.55);
 }
 
 .rgl-row-ico {
@@ -355,8 +393,12 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   color: var(--rgl-ink-2);
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(27 26 24 / 0.07);
+  background: linear-gradient(180deg, #f6f4ef 0%, #e9e6e0 100%);
+  border: 1px solid rgb(27 26 24 / 0.06);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(0 0 0 / 0.04),
+    0 1px 2px rgb(60 52 40 / 0.06);
 }
 
 .rgl-count.soft {
@@ -413,11 +455,12 @@
   padding: 0 13px;
   border-radius: 13px;
   color: var(--rgl-ink-3);
-  background: rgb(255 255 255 / 0.62);
-  border: 1px solid rgb(255 255 255 / 0.75);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.34) 0%, rgb(255 255 255 / 0.6) 100%);
+  border: 1px solid rgb(255 255 255 / 0.8);
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 2px 4px -3px rgb(0 0 0 / 0.2);
+    inset 0 2px 3px -1px rgb(60 52 40 / 0.1),
+    inset 0 -1px 0 rgb(255 255 255 / 0.8),
+    0 1px 0 rgb(255 255 255 / 0.55);
 }
 
 .rgl-search.wide {
@@ -442,6 +485,7 @@
 }
 
 .rgl-tree-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -458,14 +502,33 @@
   flex: none;
 }
 
+.rgl-tree-row[data-depth='1']::before,
+.rgl-tree-row[data-depth='2']::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgb(27 26 24 / 0.09);
+}
+.rgl-tree-row[data-depth='1']::before {
+  left: 20px;
+}
+.rgl-tree-row[data-depth='2']::before {
+  left: 42px;
+}
+
 .rgl-tree-row:hover {
   background: rgb(255 255 255 / 0.42);
 }
 
 .rgl-tree-row.is-active {
-  background: rgb(255 255 255 / 0.78);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.92) 0%, rgb(246 244 239 / 0.78) 100%);
   color: var(--rgl-ink);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    0 10px 18px -20px rgb(52 44 32 / 0.5);
 }
 
 .rgl-tree-label {
@@ -513,11 +576,14 @@
   max-width: 560px;
   border-radius: 20px;
   padding: 20px 24px 16px;
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(255 255 255 / 0.8);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.78) 0%, rgb(247 245 240 / 0.42) 100%);
+  border: 1px solid rgb(255 255 255 / 0.78);
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 24px 44px -40px rgb(0 0 0 / 0.5);
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35),
+    0 30px 56px -48px rgb(48 40 28 / 0.6),
+    0 2px 6px -4px rgb(48 40 28 / 0.2);
 }
 
 .rgl-stat-label {
@@ -625,8 +691,11 @@
   margin-top: 20px;
   min-height: 232px;
   border-radius: 18px;
-  border: 1px solid rgb(27 26 24 / 0.08);
-  background: rgb(255 255 255 / 0.26);
+  border: 1px solid rgb(27 26 24 / 0.07);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.14) 100%);
+  box-shadow:
+    inset 0 1px 2px rgb(60 52 40 / 0.05),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35);
   display: grid;
   place-items: center;
   text-align: center;
