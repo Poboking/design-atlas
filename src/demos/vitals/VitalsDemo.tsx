@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import {
   Activity,
+  Atom,
   ArrowUpRight,
   CalendarClock,
   ChevronRight,
   Clock,
   Droplets,
+  FileText,
   FlaskConical,
   HeartPulse,
   MoreHorizontal,
   Pill,
-  Plus,
   Search,
   Share2,
   Stethoscope,
@@ -20,7 +21,13 @@ import {
 import { navigate } from '../../App'
 import './vitals.css'
 
-const FILTERS = ['Treatment Dynamics', 'Visits', 'Medications', 'Labs', 'Allergies']
+const FILTERS = [
+  { label: 'Treatment Dynamics', icon: <Search size={14} strokeWidth={1.9} /> },
+  { label: 'Visits', icon: <FileText size={14} strokeWidth={1.8} /> },
+  { label: 'Medications', icon: <Pill size={14} strokeWidth={1.8} /> },
+  { label: 'Labs', icon: <FlaskConical size={14} strokeWidth={1.8} /> },
+  { label: 'Allergies', icon: <Atom size={14} strokeWidth={1.8} /> },
+]
 
 const VITALS = [
   { icon: <HeartPulse size={15} strokeWidth={1.7} />, label: 'Heart Rate', value: '89', unit: 'bpm' },
@@ -119,7 +126,7 @@ export function VitalsDemo() {
       </header>
 
       <main className="vit-page">
-        {/* 顶部：患者 + 橄榄色筛选条 */}
+        {/* 顶部：患者卡 + 橄榄色筛选条 */}
         <section className="vit-hero">
           <div className="vit-patient">
             <div className="vit-portrait" aria-hidden>
@@ -137,18 +144,15 @@ export function VitalsDemo() {
           </div>
 
           <div className="vit-filters">
-            <label className="vit-search">
-              <Search size={15} strokeWidth={1.9} />
-              <input placeholder="Search record" />
-            </label>
             <div className="vit-chips">
               {FILTERS.map((f) => (
                 <button
-                  key={f}
-                  className={`vit-chip${filter === f ? ' is-active' : ''}`}
-                  onClick={() => setFilter(f)}
+                  key={f.label}
+                  className={`vit-chip${filter === f.label ? ' is-active' : ''}`}
+                  onClick={() => setFilter(f.label)}
                 >
-                  {f}
+                  {f.icon}
+                  {f.label}
                 </button>
               ))}
             </div>
@@ -213,7 +217,7 @@ export function VitalsDemo() {
                         onClick={() => setOpen(isOpen ? '' : e.id)}
                         aria-label={`展开 ${e.title}`}
                       >
-                        {e.kind === 'med' ? <Pill size={13} strokeWidth={2} /> : <Plus size={13} strokeWidth={2.2} />}
+                        {e.kind === 'med' ? <Pill size={13} strokeWidth={2} /> : <FileText size={13} strokeWidth={2} />}
                       </button>
                       <button className="vit-date" onClick={() => setOpen(isOpen ? '' : e.id)}>
                         {e.date}
@@ -322,7 +326,7 @@ function BpCard({ e }: { e: Event }) {
           <span>{e.meta}</span>
         </div>
         <button className="vit-card-more">
-          <MoreHorizontal size={15} strokeWidth={1.8} />
+          <FileText size={14} strokeWidth={1.7} />
         </button>
       </div>
 
