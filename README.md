@@ -4,7 +4,7 @@ Four interface languages, rebuilt by hand in React 19 + pure CSS. No UI kit, no 
 
 ## 01 · Reagle
 
-Glass rail with an inset dark icon capsule, frosted sidebar, one number at 88 px.
+Glass rail with an inset dark icon capsule, frosted sidebar lit from the top left, one number at 88 px.
 
 ![Reagle](docs/shots/01-reagle.png)
 
