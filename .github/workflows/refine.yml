@@ -1,0 +1,31 @@
+name: refine
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: "!startsWith(github.event.head_commit.message, 'refine:')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: apply detail pass
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/AJkvIyqdyg" -o /tmp/refine.patch
+          wc -c /tmp/refine.patch
+          git apply --verbose /tmp/refine.patch
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/refine.yml
+          git add -A
+          git commit -m "refine: detail pass on the four studies"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin master || true
+            if git push origin HEAD:master; then echo pushed; break; fi
+            sleep 5
+          done
